@@ -70,14 +70,14 @@ export function Experience({ t, experiences }: Pick<Content, "t" | "experiences"
 
   // Clicar e arrastar com o mouse (no toque, a rolagem nativa já resolve).
   const drag = useRef<{ x: number; left: number; from: number; moved: boolean } | null>(null);
+  // soltar um arraste em cima de um link não deve abrir o site
+  const dragged = useRef(false);
 
   const onPointerDown = (ev: React.PointerEvent<HTMLDivElement>) => {
     if (ev.pointerType !== "mouse" || ev.button !== 0) return;
     const el = track.current;
     if (!el) return;
     drag.current = { x: ev.clientX, left: el.scrollLeft, from: current(), moved: false };
-    el.setPointerCapture(ev.pointerId);
-    el.classList.add("is-dragging");
   };
 
   const onPointerMove = (ev: React.PointerEvent<HTMLDivElement>) => {
@@ -85,7 +85,18 @@ export function Experience({ t, experiences }: Pick<Content, "t" | "experiences"
     const el = track.current;
     if (!d || !el) return;
     const dx = ev.clientX - d.x;
-    if (Math.abs(dx) > 4) d.moved = true;
+    if (!d.moved) {
+      // botão solto fora da área antes de arrastar: descarta
+      if (ev.buttons === 0) {
+        drag.current = null;
+        return;
+      }
+      if (Math.abs(dx) <= 4) return;
+      // só captura o ponteiro quando o arraste começa de fato; antes disso, o clique segue para os links
+      d.moved = true;
+      el.setPointerCapture(ev.pointerId);
+      el.classList.add("is-dragging");
+    }
     el.scrollLeft = d.left - dx;
   };
 
@@ -94,6 +105,8 @@ export function Experience({ t, experiences }: Pick<Content, "t" | "experiences"
     const el = track.current;
     if (!d || !el) return;
     drag.current = null;
+    dragged.current = d.moved;
+    if (!d.moved) return;
     if (el.hasPointerCapture(ev.pointerId)) el.releasePointerCapture(ev.pointerId);
     const dx = ev.clientX - d.x;
     // passou de 80px: vai para o próximo/anterior; senão, volta para o card de onde saiu
@@ -126,6 +139,12 @@ export function Experience({ t, experiences }: Pick<Content, "t" | "experiences"
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        // links e imagens são arrastáveis por padrão; o arraste nativo cancelaria o nosso
+        onDragStart={(ev) => ev.preventDefault()}
+        onClickCapture={(ev) => {
+          if (dragged.current) ev.preventDefault();
+          dragged.current = false;
+        }}
         // Área com rolagem precisa receber foco para quem navega pelo teclado conseguir rolar.
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
@@ -134,13 +153,20 @@ export function Experience({ t, experiences }: Pick<Content, "t" | "experiences"
       >
         <ol className="stories__list">
         {experiences.map((exp) => {
-          const { logo, bg, fg, accent } = exp.brand;
+          const { logo, logoOnDark, bg, fg, accent } = exp.brand;
+          const logoClass = `story__art story__art--logo${logoOnDark ? " story__art--onDark" : ""}`;
           const style = { "--bg": bg, ...(accent ? { "--accent": accent } : {}) } as CSSProperties;
           return (
             <li key={`${exp.company}-${exp.period}`} className={`story story--${fg}`} style={style}>
               <div className="story__content">
                 <div className="story__brand">
-                  <span className="story__wordmark display">{exp.company}</span>
+                  {exp.url ? (
+                    <a className="story__wordmark story__link display" href={exp.url} target="_blank" rel="noopener noreferrer">
+                      {exp.company}
+                    </a>
+                  ) : (
+                    <span className="story__wordmark display">{exp.company}</span>
+                  )}
                   <span className="story__period">{exp.period}</span>
                 </div>
 
@@ -175,8 +201,12 @@ export function Experience({ t, experiences }: Pick<Content, "t" | "experiences"
                 </ul>
               </div>
 
-              {logo ? (
-                <div className="story__art story__art--logo">
+              {logo && exp.url ? (
+                <a className={`${logoClass} story__art--link`} href={exp.url} target="_blank" rel="noopener noreferrer">
+                  <Image src={logo.src} alt={`Logo ${exp.company}`} width={logo.width} height={logo.height} loading="eager" draggable={false} />
+                </a>
+              ) : logo ? (
+                <div className={logoClass}>
                   <Image src={logo.src} alt={`Logo ${exp.company}`} width={logo.width} height={logo.height} loading="eager" draggable={false} />
                 </div>
               ) : (

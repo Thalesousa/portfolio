@@ -568,6 +568,16 @@ html:has(.thales) {
 .thales .story__art--logo { margin: .8rem; border-radius: .6rem; background-color: #fff;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='95' height='95' fill='none'%3E%3Cpath d='M0 47.5h95M47.5 0v95' stroke='%2308090a' stroke-opacity='.12' stroke-width='.5' stroke-dasharray='1.91 4.77'/%3E%3C/svg%3E"); }
 .thales .story__art--logo img { width: 62%; max-height: 55%; }
+/* logo branca (Lekko): painel translúcido sobre a cor do card, com o pontilhado claro */
+.thales .story__art--onDark { background-color: rgba(255, 255, 255, .06);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='95' height='95' fill='none'%3E%3Cpath d='M0 47.5h95M47.5 0v95' stroke='%23ffffff' stroke-opacity='.2' stroke-width='.5' stroke-dasharray='1.91 4.77'/%3E%3C/svg%3E"); }
+/* nome e logo com link para o site da empresa */
+.thales .story__link { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .4rem; text-decoration-thickness: .2rem; transition: text-decoration-color .2s linear; }
+.thales .story__link:hover, .thales .story__link:focus-visible { text-decoration-color: currentColor; }
+.thales .story__art--link img { transition: transform .3s ease; }
+.thales .story__art--link:hover img, .thales .story__art--link:focus-visible img { transform: scale(1.04); }
+.thales .story__art--link:focus-visible { outline: 2px solid var(--fg); outline-offset: -.6rem; }
+@media (pointer: fine) { .thales .stories:not(.is-dragging) .story__art--link { cursor: pointer; } }
 @media (max-width: 800px) {
   .thales .experience { padding: 10rem 0 0; }
   .thales .experience__head { grid-template-columns: 1fr; gap: 3rem; padding: 0 8rem 0 1.2rem; }

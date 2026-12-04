@@ -10,6 +10,7 @@ const dictionaries: Record<Locale, Dictionary> = { "pt-BR": ptBR, en, es };
 export interface Experience {
   company: string;
   brand: Brand;
+  url?: string;
   months: number;
   headline: [string, string];
   role: string;
@@ -47,6 +48,7 @@ export function getContent(locale: string) {
   const experiences: Experience[] = jobs.map((job, i) => ({
     company: job.company,
     brand: job.brand,
+    url: job.url,
     months: monthsBetween(job.start, job.end ?? thisMonth()),
     stack: job.stack,
     period: `${formatMonth(job.start, lang)} – ${job.end ? formatMonth(job.end, lang) : t.experience.duration.present}`,
