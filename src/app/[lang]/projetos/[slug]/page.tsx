@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { defaultLocale } from "@/i18n/config";
 import { format, parseISO } from "date-fns";
 import { AiFillGithub } from "react-icons/ai";
 import { FaGlobeAmericas } from "react-icons/fa";
@@ -47,9 +48,10 @@ async function getRepository(slug: string): Promise<Repository | null> {
 export default async function Project({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ lang: string; slug: string }>;
 }) {
-  const { slug } = await params;
+  const { lang, slug } = await params;
+  if (lang !== defaultLocale) notFound();
 
   const year = new Date().getFullYear();
   const repository = await getRepository(slug);

@@ -5,7 +5,9 @@ import { formspree } from '../services/formspree';
 
 import { toast } from 'react-toastify';
 
-export function UseFormInputsSubmit() {
+const DEFAULT_MESSAGES = { success: 'Mensagem enviada!', error: 'Ocorreu um erro durante o envio.' };
+
+export function UseFormInputsSubmit(messages = DEFAULT_MESSAGES) {
   const [status, setStatus] = useState({
     submitted: false,
     submitting: false,
@@ -60,12 +62,12 @@ export function UseFormInputsSubmit() {
     formspree.post(`${process.env.NEXT_PUBLIC_FORMSPREE_KEY}`, inputs).then(() => {
       handleServerResponse(
         true,
-        toast.success('Mensagem enviada!')
+        toast.success(messages.success)
       );
     })
     .catch(error => {
       handleServerResponse(false, error.response.data.error);
-      toast.error('Ocorreu um erro durante o envio.')
+      toast.error(messages.error)
     });
   };
 

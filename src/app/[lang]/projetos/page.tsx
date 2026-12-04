@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { defaultLocale } from "@/i18n/config";
 import { Header } from "@/components/Header";
 import { Projects } from "@/components/Projects";
 import { Footer } from "@/components/Footer";
@@ -14,11 +16,14 @@ interface Repository {
 }
 
 export const metadata: Metadata = {
-  title: "Projetos | Thalesousa",
-  description: "Lista de projetos desenvolvidos.",
+  title: "Projetos",
+  description: "Projetos de Thales Sousa, dev fullstack, com código no GitHub.",
+  alternates: { canonical: "/projetos" },
 };
 
-export default async function Projetos() {
+/** A página de projetos ainda usa o tema antigo e só existe em pt-BR. */
+export default async function Projetos({ params }: PageProps<"/[lang]/projetos">) {
+  if ((await params).lang !== defaultLocale) notFound();
   const year = new Date().getFullYear();
   const repositories: Repository[] = await UseRepositories();
 

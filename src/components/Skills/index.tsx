@@ -72,7 +72,7 @@ import {
 } from "react-icons/si";
 import { DiRuby } from "react-icons/di";
 
-const allSkills: Record<string, ReactNode> = {
+export const allSkills: Record<string, ReactNode> = {
   "html": <AiFillHtml5 />,
   "css": <FaCss3Alt />,
   "javascript": <SiJavascript />,
