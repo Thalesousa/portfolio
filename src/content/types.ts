@@ -25,7 +25,7 @@ export interface Dictionary {
     downloadCv: string;
     language: string;
   };
-  hero: { ctaPrimary: string; ctaSecondary: string; imageAlt: string; panelAlt: string };
+  hero: { ctaPrimary: string; ctaSecondary: string; ctaCv: string; imageAlt: string; panelAlt: string };
   brands: { label: string; ariaLabel: string };
   about: { title: string; text: string; highlights: string[] };
   services: {

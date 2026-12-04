@@ -25,7 +25,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <div className="rails" aria-hidden="true" />
       <Nav t={t} lang={lang} cvLink={cvLink} />
       <main>
-        <Hero t={t} />
+        <Hero t={t} cvLink={cvLink} />
         <LogoStrip t={t} />
         <About t={t} />
         <Services t={t} />

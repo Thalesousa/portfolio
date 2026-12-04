@@ -2,12 +2,12 @@ import { localePath, type Locale } from "@/i18n/config";
 
 /**
  * URL pública do site. Defina NEXT_PUBLIC_SITE_URL no deploy (ex.: https://seudominio.com).
- * Na Vercel, cai para o domínio de produção do projeto; localmente, para localhost.
+ * Sem ela, usa o domínio de produção da Vercel e, por último, thalesousa.vercel.app.
  */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
-  "http://localhost:3000"
+  "https://thalesousa.vercel.app"
 ).replace(/\/$/, "");
 
 /** URL absoluta de uma página num idioma. */

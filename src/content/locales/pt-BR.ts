@@ -39,6 +39,7 @@ export const ptBR: Dictionary = {
   hero: {
     ctaPrimary: "Fale comigo",
     ctaSecondary: "Ver trajetória",
+    ctaCv: "Baixar currículo",
     imageAlt: "Astronauta acenando, boiando numa boia",
     panelAlt: "",
   },

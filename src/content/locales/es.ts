@@ -38,6 +38,7 @@ export const es: Dictionary = {
   hero: {
     ctaPrimary: "Hablemos",
     ctaSecondary: "Ver trayectoria",
+    ctaCv: "Descargar CV",
     imageAlt: "Astronauta saludando mientras flota en un flotador",
     panelAlt: "",
   },
