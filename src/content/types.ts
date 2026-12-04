@@ -49,7 +49,7 @@ export interface Dictionary {
     prev: string;
     next: string;
     /** duração: unidades no singular/plural e o complemento ("na empresa") */
-    duration: { year: [string, string]; month: [string, string]; and: string; label: string };
+    duration: { year: [string, string]; month: [string, string]; and: string; label: string; present: string };
     /** headline: [parte em destaque, continuação mais apagada], no estilo das stories do Mintlify. */
     /** roleNote: detalhe do cargo, exibido em fonte menor (ex.: alocação em cliente) */
     items: { role: string; roleNote?: string; headline: [string, string]; description: string }[];

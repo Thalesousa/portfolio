@@ -103,8 +103,14 @@ export const en: Dictionary = {
     carouselLabel: "Experience",
     prev: "Previous",
     next: "Next",
-    duration: { year: ["year", "years"], month: ["month", "months"], and: "and", label: "at the company" },
+    duration: { year: ["year", "years"], month: ["month", "months"], and: "and", label: "at the company", present: "present" },
     items: [
+      {
+        role: "Full-stack developer",
+        headline: ["OrderMe on Laravel,", "from quote to invoiced order."],
+        description:
+          "I joined Organny to run OrderMe, the order management system the company sells to sales teams. I built checkout with Pix and card payments through Rede, made-to-order sales with approval before the customer, the integration with the Omie ERP and the feed that warns sales reps when a quote is about to go cold.",
+      },
       {
         role: "Freelance front-end developer",
         headline: ["Lekko", "billing with PIX, boleto and cards."],

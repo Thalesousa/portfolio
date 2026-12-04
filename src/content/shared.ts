@@ -15,7 +15,7 @@ export const socials = [
 ];
 
 /** Marcas para as quais já entreguei algo (faixa de logos). */
-export const brands = ["Estácio", "YDUQS", "Rock in Rio", "Edupulses", "Lekko", "VH Consultoria"];
+export const brands = ["Estácio", "YDUQS", "Rock in Rio", "Edupulses", "Lekko", "VH Consultoria", "Organny"];
 
 export const aboutImages = ["/partners.png", "/et-like.png", "/alien-map.png", "/spaceman.png", "/avatar-et.png"];
 
@@ -35,12 +35,20 @@ export interface Job {
   company: string;
   brand: Brand;
   start: string;
-  end: string;
+  /** sem `end`: emprego atual */
+  end?: string;
   stack: string[];
 }
 
 /** Experiências, da mais recente para a mais antiga. Textos ficam nos dicionários, na mesma ordem. */
 export const jobs: Job[] = [
+  {
+    company: "Organny",
+    // laranja do foguete e da faixa do site, texto em tinta
+    brand: { logo: { src: "/logos/organny.webp", width: 900, height: 241 }, bg: "#ff5b14", fg: "dark", accent: "#111214" },
+    start: "2025-07",
+    stack: ["Laravel", "Livewire", "PHP 8.4", "Alpine.js", "Tailwind", "Pest", "Playwright"],
+  },
   { company: "Lekko", brand: NO_LOGO, start: "2024-06", end: "2024-10", stack: ["Next.js", "ShadCN UI", "Tailwind", "Docker"] },
   {
     company: "Edupulses",

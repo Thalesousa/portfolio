@@ -101,8 +101,14 @@ export const ptBR: Dictionary = {
     carouselLabel: "Experiências",
     prev: "Anterior",
     next: "Próximo",
-    duration: { year: ["ano", "anos"], month: ["mês", "meses"], and: "e", label: "na empresa" },
+    duration: { year: ["ano", "anos"], month: ["mês", "meses"], and: "e", label: "na empresa", present: "atual" },
     items: [
+      {
+        role: "Fullstack",
+        headline: ["OrderMe em Laravel,", "do orçamento ao pedido faturado."],
+        description:
+          "Entrei na Organny para tocar o OrderMe, o sistema de pedidos que a empresa vende para operações comerciais. Fiz o checkout com Pix e cartão pela Rede, a venda sob encomenda com liberação antes do cliente, a integração com o ERP Omie e o feed que avisa o vendedor quando um orçamento está para esfriar.",
+      },
       {
         role: "Front-end freelancer",
         headline: ["Lekko", "cobrança com PIX, boleto e cartão."],

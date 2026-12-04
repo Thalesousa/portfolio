@@ -28,6 +28,12 @@ function formatMonth(ym: string, locale: Locale) {
   return locale === "pt-BR" ? `${month}/${y}` : `${month} ${y}`;
 }
 
+/** Mês atual em "AAAA-MM", para empregos em andamento. */
+function thisMonth() {
+  const now = new Date();
+  return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
 /** Meses de trabalho, contando o mês de início e o de saída. */
 function monthsBetween(start: string, end: string) {
   const [y1, m1] = start.split("-").map(Number);
@@ -41,9 +47,9 @@ export function getContent(locale: string) {
   const experiences: Experience[] = jobs.map((job, i) => ({
     company: job.company,
     brand: job.brand,
-    months: monthsBetween(job.start, job.end),
+    months: monthsBetween(job.start, job.end ?? thisMonth()),
     stack: job.stack,
-    period: `${formatMonth(job.start, lang)} – ${formatMonth(job.end, lang)}`,
+    period: `${formatMonth(job.start, lang)} – ${job.end ? formatMonth(job.end, lang) : t.experience.duration.present}`,
     ...t.experience.items[i],
   }));
   return { lang, t, experiences };
